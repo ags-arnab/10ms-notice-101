@@ -20,6 +20,10 @@ AsyncValue<List<Notice>> filteredNotices(Ref ref) {
             for (final notice in notices)
               if (!notice.isRead || notice.id == expandedId) notice,
           ],
+          .exams || .classes || .general => [
+            for (final notice in notices)
+              if (notice.category == filter.category) notice,
+          ],
         },
       );
 }

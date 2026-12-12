@@ -91,3 +91,9 @@ Check large text at the biggest simulator size in English and Bangla. Limit the 
 Fix two bugs. The app bar title is drawn too small, and the failure snackbar never goes away, make it leave after its duration but keep it when a screen reader is on.
 
 Then walk all six screens in English and Bangla, light and dark, on the simulator. Run format, analyze and the tests.
+
+## 9
+
+Now the bonus features, one at a time.
+
+First the category chips, the wireframe already draws them. Add Exams, Classes and General to the same row as All and Unread and let the row wrap. Filter by category in the provider, the API only has the unread filter so leave the repository alone. Add a test for it.

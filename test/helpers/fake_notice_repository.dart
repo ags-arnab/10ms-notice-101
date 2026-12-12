@@ -20,13 +20,10 @@ class FakeNoticeRepository implements NoticeRepository {
     fetchCount++;
     _throwIfFailing();
 
-    return switch (filter) {
-      .all => notices,
-      .unread => [
-        for (final notice in notices)
-          if (!notice.isRead) notice,
-      ],
-    };
+    return [
+      for (final notice in notices)
+        if (filter != .unread || !notice.isRead) notice,
+    ];
   }
 
   @override

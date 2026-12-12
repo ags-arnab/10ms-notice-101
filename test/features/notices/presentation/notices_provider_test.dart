@@ -75,6 +75,18 @@ void main() {
     expect(container.read(filteredNoticesProvider).value, repository.notices);
   });
 
+  test('a category filter shows only that category', () async {
+    final container = buildContainer(repository);
+    await pumpEventQueue();
+
+    container.read(noticeFilterProvider.notifier).select(.exams);
+    expect(container.read(filteredNoticesProvider).value, [unreadNotice]);
+
+    container.read(noticeFilterProvider.notifier).select(.general);
+    expect(container.read(filteredNoticesProvider).value, [readNotice]);
+    expect(container.read(unreadCountProvider), 2);
+  });
+
   test('a failed load gives one error, then retry reloads', () async {
     repository.shouldFail = true;
     final container = buildContainer(repository);

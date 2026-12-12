@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:notice_101/features/notices/presentation/providers/expanded_notice_provider.dart';
 import 'package:notice_101/features/notices/presentation/providers/filtered_notices_provider.dart';
 import 'package:notice_101/features/notices/presentation/providers/has_notices_provider.dart';
+import 'package:notice_101/features/notices/presentation/providers/notice_filter_provider.dart';
 import 'package:notice_101/features/notices/presentation/providers/notices_provider.dart';
 import 'package:notice_101/features/notices/presentation/widgets/notice_list.dart';
 import 'package:notice_101/features/notices/presentation/widgets/notices_caught_up_view.dart';
@@ -17,6 +18,7 @@ class NoticesBody extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final notices = ref.watch(filteredNoticesProvider);
     final hasNotices = ref.watch(hasNoticesProvider);
+    final isUnreadFilter = ref.watch(noticeFilterProvider) == .unread;
     final expandedId = ref.watch(expandedNoticeProvider);
     final notifier = ref.read(noticesProvider.notifier);
 
@@ -28,7 +30,7 @@ class NoticesBody extends ConsumerWidget {
         onOpen: notifier.toggle,
         onRefresh: notifier.refresh,
       ),
-      AsyncData() when hasNotices => NoticesCaughtUpView(
+      AsyncData() when hasNotices && isUnreadFilter => NoticesCaughtUpView(
         onRefresh: notifier.refresh,
       ),
       AsyncData() => NoticesEmptyView(onRefresh: notifier.refresh),
