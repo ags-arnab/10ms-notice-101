@@ -57,3 +57,13 @@ For loading show a skeleton of the list. For the other states make an empty view
 Add the filter bar with the All and Unread chips and the count on Unread, and a bug icon in the app bar, only in debug mode, that makes the next call fail. The screen itself only composes named widgets.
 
 Run it on the simulator and check the states the way the brief says, the skeleton for the 5 seconds, the empty view, and the error view with Retry. Check Bangla and dark mode too.
+
+## 6
+
+Now make a notice open in place. Tapping a card shows the full text inside it with a short animation, no navigation. Tapping it again closes it and only one card is open at a time. An open card stays at full strength so the text is easy to read, only closed read cards fade.
+
+Opening an unread notice marks it read at once, the New label goes and the count on the Unread chip drops without waiting for the save. If the save fails set only that one notice back to unread. Do not restore an old copy of the whole list, two saves can overlap during the 5 second delay and that would undo a save that worked. A double tap must send one request.
+
+On failure show a snackbar, Couldn't mark as read with Retry. Follow the save failed wireframe, the card closes again and Retry opens it and saves again.
+
+Add tests for the optimistic read, the rollback, the double tap and a notice that fails twice. Then check on the simulator with the bug icon and Retry, and restart the app to see the read ones stay read. In Bangla keep the long Retry label on the same line as the message.

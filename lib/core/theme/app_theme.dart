@@ -147,6 +147,7 @@ abstract final class AppTheme {
       elevation: AppSizes.flat,
       backgroundColor: scheme.inverseSurface,
       actionTextColor: scheme.inversePrimary,
+      actionOverflowThreshold: AppSizes.snackbarActionOverflow,
       insetPadding: const .all(AppSpacing.lg),
       contentTextStyle: text.bodyMedium?.copyWith(
         color: scheme.onInverseSurface,

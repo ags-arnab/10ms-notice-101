@@ -5,6 +5,7 @@ import 'package:notice_101/features/notices/domain/entities/notice.dart';
 import 'package:notice_101/features/notices/domain/repositories/notice_repository.dart';
 import 'package:notice_101/features/notices/presentation/providers/expanded_notice_provider.dart';
 import 'package:notice_101/features/notices/presentation/providers/filtered_notices_provider.dart';
+import 'package:notice_101/features/notices/presentation/providers/notice_failure_provider.dart';
 import 'package:notice_101/features/notices/presentation/providers/notice_filter_provider.dart';
 import 'package:notice_101/features/notices/presentation/providers/notices_provider.dart';
 import 'package:notice_101/features/notices/presentation/providers/unread_count_provider.dart';
@@ -19,8 +20,15 @@ ProviderContainer buildContainer(FakeNoticeRepository repository) {
   );
   container.listen(filteredNoticesProvider, (_, _) {});
   container.listen(unreadCountProvider, (_, _) {});
+  container.listen(noticeFailureProvider, (_, _) {});
 
   return container;
+}
+
+bool isRead(ProviderContainer container, String id) {
+  final notices = container.read(noticesProvider).value ?? const <Notice>[];
+
+  return notices.firstWhere((notice) => notice.id == id).isRead;
 }
 
 void main() {
@@ -100,5 +108,63 @@ void main() {
 
     expect(container.read(filteredNoticesProvider).value, [readNotice]);
     expect(container.read(unreadCountProvider), isNull);
+  });
+
+  test('opening an unread notice marks it read at once', () async {
+    final container = buildContainer(repository);
+    await pumpEventQueue();
+
+    container.read(noticesProvider.notifier).toggle(unreadNotice);
+
+    expect(container.read(expandedNoticeProvider), unreadNotice.id);
+    expect(isRead(container, unreadNotice.id), isTrue);
+    expect(container.read(unreadCountProvider), 1);
+  });
+
+  test('a failed save rolls back, closes the card and reports it', () async {
+    final container = buildContainer(repository);
+    await pumpEventQueue();
+    repository.shouldFail = true;
+
+    container.read(noticesProvider.notifier).toggle(unreadNotice);
+    expect(isRead(container, unreadNotice.id), isTrue);
+    await pumpEventQueue();
+
+    expect(isRead(container, unreadNotice.id), isFalse);
+    expect(container.read(unreadCountProvider), 2);
+    expect(container.read(expandedNoticeProvider), isNull);
+    expect(container.read(noticeFailureProvider), unreadNotice.id);
+  });
+
+  test('a second call while saving sends one request', () async {
+    final container = buildContainer(repository);
+    await pumpEventQueue();
+    final notifier = container.read(noticesProvider.notifier);
+
+    await Future.wait([
+      notifier.markRead(unreadNotice.id),
+      notifier.markRead(unreadNotice.id),
+    ]);
+
+    expect(repository.markReadCount, 1);
+  });
+
+  test('the same notice can fail and report twice', () async {
+    final container = buildContainer(repository);
+    await pumpEventQueue();
+    repository.shouldFail = true;
+    final reported = <String>[];
+    container.listen(noticeFailureProvider, (_, id) {
+      if (id == null) return;
+
+      reported.add(id);
+      container.read(noticeFailureProvider.notifier).clear();
+    });
+    final notifier = container.read(noticesProvider.notifier);
+
+    await notifier.markRead(unreadNotice.id);
+    await notifier.markRead(unreadNotice.id);
+
+    expect(reported, [unreadNotice.id, unreadNotice.id]);
   });
 }

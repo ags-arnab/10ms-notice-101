@@ -15,4 +15,5 @@ abstract final class AppSizes {
   static const double borderStrong = 1.5;
   static const double flat = 0;
   static const double stateViewWidth = 280;
+  static const double snackbarActionOverflow = 0.5;
 }

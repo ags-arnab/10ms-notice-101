@@ -8,4 +8,10 @@ class ExpandedNoticeNotifier extends _$ExpandedNoticeNotifier {
   String? build() => null;
 
   void toggle(String id) => state = state == id ? null : id;
+
+  void open(String id) => state = id;
+
+  void close(String id) {
+    if (state == id) state = null;
+  }
 }

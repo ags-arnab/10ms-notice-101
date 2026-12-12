@@ -9,6 +9,7 @@ class FakeNoticeRepository implements NoticeRepository {
   List<Notice> notices;
   bool shouldFail = false;
   int fetchCount = 0;
+  int markReadCount = 0;
 
   @override
   Future<List<Notice>> getNotices({NoticeFilter filter = .all}) async {
@@ -26,6 +27,7 @@ class FakeNoticeRepository implements NoticeRepository {
 
   @override
   Future<void> markRead(String id) async {
+    markReadCount++;
     _throwIfFailing();
     notices = [
       for (final notice in notices)

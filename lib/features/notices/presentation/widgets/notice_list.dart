@@ -4,9 +4,17 @@ import 'package:notice_101/features/notices/domain/entities/notice.dart';
 import 'package:notice_101/features/notices/presentation/widgets/notice_card.dart';
 
 class NoticeList extends StatelessWidget {
-  const NoticeList({super.key, required this.notices, required this.onRefresh});
+  const NoticeList({
+    super.key,
+    required this.notices,
+    required this.expandedId,
+    required this.onOpen,
+    required this.onRefresh,
+  });
 
   final List<Notice> notices;
+  final String? expandedId;
+  final ValueChanged<Notice> onOpen;
   final RefreshCallback onRefresh;
 
   @override
@@ -23,7 +31,12 @@ class NoticeList extends StatelessWidget {
         itemBuilder: (_, index) {
           final notice = notices[index];
 
-          return NoticeCard(key: ValueKey(notice.id), notice: notice);
+          return NoticeCard(
+            key: ValueKey(notice.id),
+            notice: notice,
+            isExpanded: notice.id == expandedId,
+            onTap: () => onOpen(notice),
+          );
         },
       ),
     );

@@ -7,9 +7,14 @@ import 'package:notice_101/features/notices/presentation/widgets/notice_category
 import 'package:notice_101/features/notices/presentation/widgets/notice_new_label.dart';
 
 class NoticeCardHeader extends StatelessWidget {
-  const NoticeCardHeader({super.key, required this.notice});
+  const NoticeCardHeader({
+    super.key,
+    required this.notice,
+    required this.isEmphasized,
+  });
 
   final Notice notice;
+  final bool isEmphasized;
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +32,7 @@ class NoticeCardHeader extends StatelessWidget {
             children: [
               Text(
                 notice.titleFor(context.locale),
-                style: notice.isRead ? text.bodyMedium : text.titleSmall,
+                style: isEmphasized ? text.titleSmall : text.bodyMedium,
               ),
               NoticeCardMeta(notice: notice),
             ],

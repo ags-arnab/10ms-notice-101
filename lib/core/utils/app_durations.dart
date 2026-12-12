@@ -6,4 +6,5 @@ abstract final class AppDurations {
   static const Duration hour = Duration(hours: 1);
   static const Duration minute = Duration(minutes: 1);
   static const Duration fade = Duration(milliseconds: 200);
+  static const Duration expand = Duration(milliseconds: 200);
 }

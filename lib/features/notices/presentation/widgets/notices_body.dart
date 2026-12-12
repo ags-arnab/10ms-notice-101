@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:notice_101/features/notices/presentation/providers/expanded_notice_provider.dart';
 import 'package:notice_101/features/notices/presentation/providers/filtered_notices_provider.dart';
 import 'package:notice_101/features/notices/presentation/providers/has_notices_provider.dart';
 import 'package:notice_101/features/notices/presentation/providers/notices_provider.dart';
@@ -16,12 +17,15 @@ class NoticesBody extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final notices = ref.watch(filteredNoticesProvider);
     final hasNotices = ref.watch(hasNoticesProvider);
+    final expandedId = ref.watch(expandedNoticeProvider);
     final notifier = ref.read(noticesProvider.notifier);
 
     return switch (notices) {
       AsyncError() => NoticesErrorView(onRetry: notifier.retry),
       AsyncData(:final value) when value.isNotEmpty => NoticeList(
         notices: value,
+        expandedId: expandedId,
+        onOpen: notifier.toggle,
         onRefresh: notifier.refresh,
       ),
       AsyncData() when hasNotices => NoticesCaughtUpView(
