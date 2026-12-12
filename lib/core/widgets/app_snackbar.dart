@@ -7,15 +7,18 @@ void showAppSnackbar(
   String? actionLabel,
   VoidCallback? onAction,
 }) {
+  final action = actionLabel != null && onAction != null
+      ? SnackBarAction(label: actionLabel, onPressed: onAction)
+      : null;
+
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(
       SnackBar(
         content: Text(message),
         duration: AppDurations.snackbar,
-        action: actionLabel != null && onAction != null
-            ? SnackBarAction(label: actionLabel, onPressed: onAction)
-            : null,
+        persist: action != null && MediaQuery.accessibleNavigationOf(context),
+        action: action,
       ),
     );
 }

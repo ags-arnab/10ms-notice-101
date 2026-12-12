@@ -35,6 +35,9 @@
       "yesterday": "Yesterday"
     }
   },
+  "language": {
+    "switch_to": "বাংলা"
+  },
   "debug": {
     "fail_next_call": "Fail the next call"
   }

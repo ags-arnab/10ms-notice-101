@@ -16,6 +16,7 @@ abstract final class AppColors {
   static const Color lightErrorContainer = Color(0xFFFCE9EA);
 
   static const Color darkPrimary = Color(0xFF4CC3DE);
+  static const Color darkInversePrimary = Color(0xFF066A82);
   static const Color darkPrimaryContainer = Color(0xFF12414F);
   static const Color darkOnPrimaryContainer = Color(0xFFBFEAF5);
   static const Color darkText = Color(0xFFE6F0F3);

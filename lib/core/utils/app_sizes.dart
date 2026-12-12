@@ -16,4 +16,6 @@ abstract final class AppSizes {
   static const double flat = 0;
   static const double stateViewWidth = 280;
   static const double snackbarActionOverflow = 0.5;
+  static const double toolbarMaxTextScale = 1.3;
+  static const double maxTextScale = 2;
 }

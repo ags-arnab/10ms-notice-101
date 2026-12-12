@@ -35,6 +35,9 @@
       "yesterday": "গতকাল"
     }
   },
+  "language": {
+    "switch_to": "English"
+  },
   "debug": {
     "fail_next_call": "পরের কল ব্যর্থ করুন"
   }

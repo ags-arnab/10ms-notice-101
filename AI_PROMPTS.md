@@ -75,3 +75,19 @@ Now Mark all read. Put the button in the app bar as in the wireframe, hide it wh
 Then harden it so fast tapping or a refresh cannot corrupt the list. A refresh that lands while a save is running must keep that notice read. A save or a rollback must not bring the old list back over the error view or the skeleton. Closing a card must never send a save. When mark all succeeds every notice is read, even one whose own save failed in between.
 
 Add tests for mark all read, its rollback, a second tap while saving, a refresh during a save and a save after a failed refresh. Then check on the simulator, fail a mark all with the bug icon and press Retry, and restart the app.
+
+## 8
+
+Now polish the screen for both languages, both themes and accessibility.
+
+Add a small language switch in the app bar, an icon button with an icon from lucide_icons_flutter and a tooltip that names the other language. It calls setLocale from easy_localization and stays visible on the loading, empty and error screens.
+
+Give each card a proper screen reader label. It should say Unread first when the notice is unread, then the title, the time and the category, say that it is a button and whether it is expanded, and read the body when the card is open.
+
+Check contrast with numbers, not by eye. The Retry text on the dark snackbar is too weak and read cards fade too much, fix both.
+
+Check large text at the biggest simulator size in English and Bangla. Limit the scaling inside the app bar so the title is not pushed out, and limit the whole app at double size.
+
+Fix two bugs. The app bar title is drawn too small, and the failure snackbar never goes away, make it leave after its duration but keep it when a screen reader is on.
+
+Then walk all six screens in English and Bangla, light and dark, on the simulator. Run format, analyze and the tests.

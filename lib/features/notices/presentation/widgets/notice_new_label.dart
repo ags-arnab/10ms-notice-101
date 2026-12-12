@@ -8,10 +8,13 @@ class NoticeNewLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(
-      context.tr(AppStrings.newLabel),
-      semanticsLabel: context.tr(AppStrings.filterUnread),
-      style: context.text.labelMedium?.copyWith(color: context.colors.primary),
+    return ExcludeSemantics(
+      child: Text(
+        context.tr(AppStrings.newLabel),
+        style: context.text.labelMedium?.copyWith(
+          color: context.colors.primary,
+        ),
+      ),
     );
   }
 }

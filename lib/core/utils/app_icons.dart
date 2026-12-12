@@ -9,4 +9,5 @@ abstract final class AppIcons {
   static const IconData categoryClasses = LucideIcons.video;
   static const IconData categoryExams = LucideIcons.clipboardList;
   static const IconData debugFail = LucideIcons.bug;
+  static const IconData language = LucideIcons.languages;
 }

@@ -56,7 +56,7 @@ abstract final class AppTheme {
     outlineVariant: AppColors.darkOutlineVariant,
     inverseSurface: AppColors.darkText,
     onInverseSurface: AppColors.ink,
-    inversePrimary: AppColors.primary,
+    inversePrimary: AppColors.darkInversePrimary,
   );
 
   static ThemeData _build(ColorScheme scheme) {
@@ -69,7 +69,7 @@ abstract final class AppTheme {
 
     return base.copyWith(
       textTheme: text,
-      appBarTheme: _appBar(scheme, text),
+      appBarTheme: _appBar(scheme),
       cardTheme: _card(scheme),
       chipTheme: _chip(scheme, text),
       snackBarTheme: _snackBar(scheme, text),
@@ -88,7 +88,7 @@ abstract final class AppTheme {
     );
   }
 
-  static AppBarThemeData _appBar(ColorScheme scheme, TextTheme text) {
+  static AppBarThemeData _appBar(ColorScheme scheme) {
     return AppBarThemeData(
       backgroundColor: scheme.surface,
       foregroundColor: scheme.onSurface,
@@ -96,7 +96,6 @@ abstract final class AppTheme {
       scrolledUnderElevation: AppSizes.flat,
       toolbarHeight: AppSizes.toolbarHeight,
       centerTitle: false,
-      titleTextStyle: text.titleLarge?.copyWith(color: scheme.onSurface),
     );
   }
 

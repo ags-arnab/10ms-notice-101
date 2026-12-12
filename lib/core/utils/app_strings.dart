@@ -27,5 +27,7 @@ abstract final class AppStrings {
   static const timeHoursAgo = 'notices.time.hours_ago';
   static const timeYesterday = 'notices.time.yesterday';
 
+  static const languageSwitch = 'language.switch_to';
+
   static const debugFailNextCall = 'debug.fail_next_call';
 }

@@ -91,6 +91,8 @@ class AppSizesTheme extends ThemeExtension<AppSizesTheme> {
     this.skeletonShortLine = AppSizes.skeletonShortLine,
     this.skeletonRows = AppSizes.skeletonRows,
     this.borderStrong = AppSizes.borderStrong,
+    this.toolbarMaxTextScale = AppSizes.toolbarMaxTextScale,
+    this.maxTextScale = AppSizes.maxTextScale,
     this.stateViewWidth = AppSizes.stateViewWidth,
   });
 
@@ -105,6 +107,8 @@ class AppSizesTheme extends ThemeExtension<AppSizesTheme> {
   final double skeletonShortLine;
   final int skeletonRows;
   final double borderStrong;
+  final double toolbarMaxTextScale;
+  final double maxTextScale;
   final double stateViewWidth;
 
   @override
@@ -120,6 +124,8 @@ class AppSizesTheme extends ThemeExtension<AppSizesTheme> {
     double? skeletonShortLine,
     int? skeletonRows,
     double? borderStrong,
+    double? toolbarMaxTextScale,
+    double? maxTextScale,
     double? stateViewWidth,
   }) {
     return AppSizesTheme(
@@ -134,6 +140,8 @@ class AppSizesTheme extends ThemeExtension<AppSizesTheme> {
       skeletonShortLine: skeletonShortLine ?? this.skeletonShortLine,
       skeletonRows: skeletonRows ?? this.skeletonRows,
       borderStrong: borderStrong ?? this.borderStrong,
+      toolbarMaxTextScale: toolbarMaxTextScale ?? this.toolbarMaxTextScale,
+      maxTextScale: maxTextScale ?? this.maxTextScale,
       stateViewWidth: stateViewWidth ?? this.stateViewWidth,
     );
   }
