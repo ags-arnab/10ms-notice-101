@@ -1,0 +1,45 @@
+import 'package:notice_101/core/error/app_failure.dart';
+import 'package:notice_101/features/notices/domain/entities/notice.dart';
+import 'package:notice_101/features/notices/domain/entities/notice_filter.dart';
+import 'package:notice_101/features/notices/domain/repositories/notice_repository.dart';
+
+class FakeNoticeRepository implements NoticeRepository {
+  FakeNoticeRepository({required this.notices});
+
+  List<Notice> notices;
+  bool shouldFail = false;
+  int fetchCount = 0;
+
+  @override
+  Future<List<Notice>> getNotices({NoticeFilter filter = .all}) async {
+    fetchCount++;
+    _throwIfFailing();
+
+    return switch (filter) {
+      .all => notices,
+      .unread => [
+        for (final notice in notices)
+          if (!notice.isRead) notice,
+      ],
+    };
+  }
+
+  @override
+  Future<void> markRead(String id) async {
+    _throwIfFailing();
+    notices = [
+      for (final notice in notices)
+        notice.id == id ? notice.copyWith(isRead: true) : notice,
+    ];
+  }
+
+  @override
+  Future<void> markAllRead() async {
+    _throwIfFailing();
+    notices = [for (final notice in notices) notice.copyWith(isRead: true)];
+  }
+
+  void _throwIfFailing() {
+    if (shouldFail) throw const ServerFailure();
+  }
+}

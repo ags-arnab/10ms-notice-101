@@ -41,3 +41,9 @@ For the mock API write an adapter for dio that waits 5 seconds and answers the f
 Save the read flags with shared_preferences only after a save succeeds, so the read state survives a restart.
 
 Then write repository tests against the mock with zero delay, for the list, the unread filter, mark read, the restart, mark all read, the fail switch, no connection and the yesterday rule.
+
+## 4
+
+Now the state. Write the providers with riverpod_annotation in presentation/providers, they import only domain and core. A NoticesNotifier that loads all the notices once, with a refresh that keeps the old list on screen and a retry that shows the loading state again after an error. A NoticeFilterNotifier for the selected chip, an ExpandedNoticeNotifier for the id of the one open card, a filteredNotices provider that gives the list for the current filter and an unreadCount provider for the badge. Fetch everything once and filter in the provider so the chips respond at once. Under the unread filter keep the open notice in the list, or it would vanish the moment it is opened. Keep the automatic retry of riverpod off, and check ref.mounted after every await.
+
+For tests write a FakeNoticeRepository by hand with a shouldFail flag and a few sample notices in test/helpers, no mocking package. Test that it loads the list, the unread filter and the count agree, the open notice stays under the unread filter, a failed load gives one error with no second fetch and retry brings the list back, and refresh keeps the list on screen while it reloads.
