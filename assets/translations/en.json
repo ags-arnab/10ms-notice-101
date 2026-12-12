@@ -1,0 +1,36 @@
+{
+  "app": {
+    "name": "Notice 101"
+  },
+  "notices": {
+    "title": "Notices",
+    "mark_all_read": "Mark all read",
+    "new_label": "New",
+    "retry": "Retry",
+    "filters": {
+      "all": "All",
+      "unread": "Unread",
+      "exams": "Exams",
+      "classes": "Classes",
+      "general": "General"
+    },
+    "empty": {
+      "title": "No notices yet",
+      "message": "New notices from your school show up here"
+    },
+    "caught_up": {
+      "title": "You're all caught up"
+    },
+    "errors": {
+      "load_failed_title": "Couldn't load notices",
+      "load_failed_message": "Check your connection and try again.",
+      "mark_read_failed": "Couldn't mark as read"
+    },
+    "time": {
+      "just_now": "Just now",
+      "minutes_ago": "{} min ago",
+      "hours_ago": "{} h ago",
+      "yesterday": "Yesterday"
+    }
+  }
+}

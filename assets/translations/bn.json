@@ -1,0 +1,36 @@
+{
+  "app": {
+    "name": "নোটিশ ১০১"
+  },
+  "notices": {
+    "title": "নোটিশ",
+    "mark_all_read": "সব পঠিত করুন",
+    "new_label": "নতুন",
+    "retry": "আবার চেষ্টা করুন",
+    "filters": {
+      "all": "সব",
+      "unread": "অপঠিত",
+      "exams": "পরীক্ষা",
+      "classes": "ক্লাস",
+      "general": "সাধারণ"
+    },
+    "empty": {
+      "title": "এখনো কোনো নোটিশ নেই",
+      "message": "আপনার স্কুলের নতুন নোটিশ এখানে দেখা যাবে"
+    },
+    "caught_up": {
+      "title": "সব নোটিশ পড়া শেষ"
+    },
+    "errors": {
+      "load_failed_title": "নোটিশ লোড করা যায়নি",
+      "load_failed_message": "ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।",
+      "mark_read_failed": "পঠিত হিসেবে চিহ্নিত করা যায়নি"
+    },
+    "time": {
+      "just_now": "এইমাত্র",
+      "minutes_ago": "{} মিনিট আগে",
+      "hours_ago": "{} ঘণ্টা আগে",
+      "yesterday": "গতকাল"
+    }
+  }
+}

@@ -1,0 +1,1 @@
+enum AppTone { primary, error }

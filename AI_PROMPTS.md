@@ -19,3 +19,13 @@ Keep this command in memory, any new feature will follow the same structure. Als
 Now set up the project. Set the package name correctly too. Add riverpod with the generator, go_router, dio, freezed, json_serializable, easy_localization, shared_preferences, connectivity_plus and intl. Make the lint rules strict in analysis_options.yaml, and add a build.yaml so the json fields are snake case. Register the mock and translations folders as assets and add the generated files to gitignore.
 
 Then set the app icon, there is a PNG icon placed in the folder, Logo_10_minute_school.png. There is also an SVG WebP logo, 10_Minute_School_Logo.svg.webp, use that one for the splash screen. Use flutter_launcher_icons and flutter_native_splash for these. When everything is done run format and analyze, then run the app so I can check the icon and splash.
+
+## 2
+
+Now make a home for every constant before any screen exists. Put all raw values in lib/core/utils, one file for each kind, colors, spacing, sizes, radius, durations, text keys, asset paths, endpoints, storage keys, routes, locales and icons. For icons use the lucide_icons_flutter package and take them only from the icons file. No raw number, color or text anywhere else.
+
+The palette is #0891B2 primary, #E6F6FA for the tinted tiles, #0F2530 for text on light and as the surface on dark, #E5484D for error. Build the light and dark theme from it and style the app bar, cards, chips, snackbar and buttons there, so widgets carry no styling of their own. Add theme extensions so a widget reads context.spacing.lg and not a number.
+
+Set up easy_localization with en.json and bn.json and write every string from the wireframes in both. The app follows the device language and the system light or dark mode.
+
+Add one go_router route. Then build the shared widgets in core/widgets, an icon tile, a state view, a skeleton box that pulses, a filter chip with an optional count, a count badge and a snackbar helper. Put a placeholder notices screen that uses them so I can check the theme and Bangla together.
