@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:notice_101/core/error/app_failure.dart';
@@ -133,7 +135,10 @@ void main() {
     expect(isRead(container, unreadNotice.id), isFalse);
     expect(container.read(unreadCountProvider), 2);
     expect(container.read(expandedNoticeProvider), isNull);
-    expect(container.read(noticeFailureProvider), unreadNotice.id);
+    expect(
+      container.read(noticeFailureProvider),
+      isA<MarkReadFailure>().having((f) => f.id, 'id', unreadNotice.id),
+    );
   });
 
   test('a second call while saving sends one request', () async {
@@ -154,10 +159,10 @@ void main() {
     await pumpEventQueue();
     repository.shouldFail = true;
     final reported = <String>[];
-    container.listen(noticeFailureProvider, (_, id) {
-      if (id == null) return;
+    container.listen(noticeFailureProvider, (_, failure) {
+      if (failure is! MarkReadFailure) return;
 
-      reported.add(id);
+      reported.add(failure.id);
       container.read(noticeFailureProvider.notifier).clear();
     });
     final notifier = container.read(noticesProvider.notifier);
@@ -166,5 +171,70 @@ void main() {
     await notifier.markRead(unreadNotice.id);
 
     expect(reported, [unreadNotice.id, unreadNotice.id]);
+  });
+
+  test('mark all read clears the count', () async {
+    final container = buildContainer(repository);
+    await pumpEventQueue();
+
+    final save = container.read(noticesProvider.notifier).markAllRead();
+    expect(container.read(unreadCountProvider), isNull);
+    await save;
+
+    expect(container.read(unreadCountProvider), isNull);
+    expect(repository.markAllReadCount, 1);
+  });
+
+  test('a failed mark all read restores the same notices', () async {
+    final container = buildContainer(repository);
+    await pumpEventQueue();
+    final notifier = container.read(noticesProvider.notifier);
+    await notifier.markRead(unreadNotice.id);
+    repository.shouldFail = true;
+
+    await notifier.markAllRead();
+
+    expect(isRead(container, unreadNotice.id), isTrue);
+    expect(isRead(container, otherUnreadNotice.id), isFalse);
+    expect(container.read(noticeFailureProvider), isA<MarkAllReadFailure>());
+  });
+
+  test('a second mark all read while saving sends one request', () async {
+    final container = buildContainer(repository);
+    await pumpEventQueue();
+    final notifier = container.read(noticesProvider.notifier);
+
+    await Future.wait([notifier.markAllRead(), notifier.markAllRead()]);
+
+    expect(repository.markAllReadCount, 1);
+  });
+
+  test('a refresh during a save keeps the notice read', () async {
+    final container = buildContainer(repository);
+    await pumpEventQueue();
+    final notifier = container.read(noticesProvider.notifier);
+    final gate = Completer<void>();
+    repository.saveGate = gate;
+
+    final save = notifier.markRead(unreadNotice.id);
+    await notifier.refresh();
+    expect(isRead(container, unreadNotice.id), isTrue);
+
+    gate.complete();
+    await save;
+    expect(isRead(container, unreadNotice.id), isTrue);
+  });
+
+  test('a save after a failed refresh keeps the error state', () async {
+    final container = buildContainer(repository);
+    await pumpEventQueue();
+    final notifier = container.read(noticesProvider.notifier);
+    repository.shouldFail = true;
+    await notifier.refresh();
+
+    await notifier.markRead(unreadNotice.id);
+
+    expect(container.read(noticesProvider), isA<AsyncError<List<Notice>>>());
+    expect(repository.markReadCount, 0);
   });
 }

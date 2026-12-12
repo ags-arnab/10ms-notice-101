@@ -67,3 +67,11 @@ Opening an unread notice marks it read at once, the New label goes and the count
 On failure show a snackbar, Couldn't mark as read with Retry. Follow the save failed wireframe, the card closes again and Retry opens it and saves again.
 
 Add tests for the optimistic read, the rollback, the double tap and a notice that fails twice. Then check on the simulator with the bug icon and Retry, and restart the app to see the read ones stay read. In Bangla keep the long Retry label on the same line as the message.
+
+## 7
+
+Now Mark all read. Put the button in the app bar as in the wireframe, hide it while the list is loading, empty or in error, and disable it when nothing is unread. Every unread card should fade and the count clear at once, then the save runs. If it fails set only those notices back to unread and show a snackbar, Couldn't mark all as read with Retry, in English and Bangla. Share the save and the rollback with the single mark read, so it is written once.
+
+Then harden it so fast tapping or a refresh cannot corrupt the list. A refresh that lands while a save is running must keep that notice read. A save or a rollback must not bring the old list back over the error view or the skeleton. Closing a card must never send a save. When mark all succeeds every notice is read, even one whose own save failed in between.
+
+Add tests for mark all read, its rollback, a second tap while saving, a refresh during a save and a save after a failed refresh. Then check on the simulator, fail a mark all with the bug icon and press Retry, and restart the app.

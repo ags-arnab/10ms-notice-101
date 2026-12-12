@@ -25,7 +25,8 @@
     "errors": {
       "load_failed_title": "নোটিশ লোড করা যায়নি",
       "load_failed_message": "ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।",
-      "mark_read_failed": "পঠিত হিসেবে চিহ্নিত করা যায়নি"
+      "mark_read_failed": "পঠিত হিসেবে চিহ্নিত করা যায়নি",
+      "mark_all_read_failed": "সব পঠিত হিসেবে চিহ্নিত করা যায়নি"
     },
     "time": {
       "just_now": "এইমাত্র",

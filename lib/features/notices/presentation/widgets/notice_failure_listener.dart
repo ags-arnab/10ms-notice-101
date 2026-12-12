@@ -13,14 +13,25 @@ class NoticeFailureListener extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen(noticeFailureProvider, (_, id) {
-      if (id == null) return;
+    ref.listen(noticeFailureProvider, (_, failure) {
+      if (failure == null) return;
 
+      final notifier = ref.read(noticesProvider.notifier);
+      final (String message, VoidCallback onRetry) = switch (failure) {
+        MarkReadFailure(:final id) => (
+          AppStrings.markReadFailed,
+          () => notifier.reopen(id),
+        ),
+        MarkAllReadFailure() => (
+          AppStrings.markAllReadFailed,
+          notifier.markAllRead,
+        ),
+      };
       showAppSnackbar(
         context,
-        message: context.tr(AppStrings.markReadFailed),
+        message: context.tr(message),
         actionLabel: context.tr(AppStrings.retry),
-        onAction: () => ref.read(noticesProvider.notifier).reopen(id),
+        onAction: onRetry,
       );
       ref.read(noticeFailureProvider.notifier).clear();
     });

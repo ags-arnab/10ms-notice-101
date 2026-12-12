@@ -20,6 +20,7 @@ abstract final class AppStrings {
   static const loadFailedTitle = 'notices.errors.load_failed_title';
   static const loadFailedMessage = 'notices.errors.load_failed_message';
   static const markReadFailed = 'notices.errors.mark_read_failed';
+  static const markAllReadFailed = 'notices.errors.mark_all_read_failed';
 
   static const timeJustNow = 'notices.time.just_now';
   static const timeMinutesAgo = 'notices.time.minutes_ago';

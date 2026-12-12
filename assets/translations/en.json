@@ -25,7 +25,8 @@
     "errors": {
       "load_failed_title": "Couldn't load notices",
       "load_failed_message": "Check your connection and try again.",
-      "mark_read_failed": "Couldn't mark as read"
+      "mark_read_failed": "Couldn't mark as read",
+      "mark_all_read_failed": "Couldn't mark all as read"
     },
     "time": {
       "just_now": "Just now",
