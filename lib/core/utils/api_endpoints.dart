@@ -6,4 +6,6 @@ abstract final class ApiEndpoints {
   static const filterUnread = 'unread';
 
   static String markRead(String id) => '/notices/$id/read';
+
+  static String markUnread(String id) => '/notices/$id/unread';
 }

@@ -11,4 +11,6 @@ abstract final class AppIcons {
   static const IconData debugFail = LucideIcons.bug;
   static const IconData language = LucideIcons.languages;
   static const IconData attachment = LucideIcons.paperclip;
+  static const IconData markRead = LucideIcons.mailOpen;
+  static const IconData markUnread = LucideIcons.mail;
 }

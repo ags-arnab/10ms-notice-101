@@ -99,3 +99,5 @@ Now the bonus features, one at a time.
 First the category chips, the wireframe already draws them. Add Exams, Classes and General to the same row as All and Unread and let the row wrap. Filter by category in the provider, the API only has the unread filter so leave the repository alone. Add a test for it.
 
 Next the attachment chip. Add a link to two mock notices, and when an open card has a link show a small tag under the body with a paperclip icon from lucide_icons_flutter and the word Attachment. Just show it, nothing opens the link.
+
+Last the swipe to mark read or unread with undo. Swiping a card to the right flips its read state and the card stays in the list. The API has no unread call, so add POST /notices/{id}/unread to the mock and save unread in local storage too. Reuse the same optimistic save and rollback, a failed swipe shows Retry and a saved one shows Undo. A refresh or mark all read in the middle of a save must not undo the swipe, and an open card should never be left unread. Add tests and check on the simulator in both languages.

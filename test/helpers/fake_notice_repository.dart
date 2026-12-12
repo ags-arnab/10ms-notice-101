@@ -13,6 +13,7 @@ class FakeNoticeRepository implements NoticeRepository {
   Completer<void>? saveGate;
   int fetchCount = 0;
   int markReadCount = 0;
+  int markUnreadCount = 0;
   int markAllReadCount = 0;
 
   @override
@@ -31,10 +32,15 @@ class FakeNoticeRepository implements NoticeRepository {
     markReadCount++;
     _throwIfFailing();
     await saveGate?.future;
-    notices = [
-      for (final notice in notices)
-        notice.id == id ? notice.copyWith(isRead: true) : notice,
-    ];
+    _setRead(id, isRead: true);
+  }
+
+  @override
+  Future<void> markUnread(String id) async {
+    markUnreadCount++;
+    _throwIfFailing();
+    await saveGate?.future;
+    _setRead(id, isRead: false);
   }
 
   @override
@@ -43,6 +49,13 @@ class FakeNoticeRepository implements NoticeRepository {
     _throwIfFailing();
     await saveGate?.future;
     notices = [for (final notice in notices) notice.copyWith(isRead: true)];
+  }
+
+  void _setRead(String id, {required bool isRead}) {
+    notices = [
+      for (final notice in notices)
+        notice.id == id ? notice.copyWith(isRead: isRead) : notice,
+    ];
   }
 
   void _throwIfFailing() {

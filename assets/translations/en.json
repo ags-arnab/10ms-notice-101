@@ -8,6 +8,13 @@
     "new_label": "New",
     "meta": "{} · {}",
     "retry": "Retry",
+    "undo": "Undo",
+    "swipe": {
+      "mark_read": "Mark as read",
+      "mark_unread": "Mark as unread",
+      "marked_read": "Marked as read",
+      "marked_unread": "Marked as unread"
+    },
     "attachment": "Attachment",
     "filters": {
       "all": "All",
@@ -27,6 +34,7 @@
       "load_failed_title": "Couldn't load notices",
       "load_failed_message": "Check your connection and try again.",
       "mark_read_failed": "Couldn't mark as read",
+      "mark_unread_failed": "Couldn't mark as unread",
       "mark_all_read_failed": "Couldn't mark all as read"
     },
     "time": {

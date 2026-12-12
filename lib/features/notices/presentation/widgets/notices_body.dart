@@ -28,6 +28,7 @@ class NoticesBody extends ConsumerWidget {
         notices: value,
         expandedId: expandedId,
         onOpen: notifier.toggle,
+        onSwipe: notifier.swipe,
         onRefresh: notifier.refresh,
       ),
       AsyncData() when hasNotices && isUnreadFilter => NoticesCaughtUpView(

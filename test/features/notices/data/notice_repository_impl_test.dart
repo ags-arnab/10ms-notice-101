@@ -97,6 +97,22 @@ void main() {
     expect(notices.firstWhere((n) => n.id == unread.id).isRead, isTrue);
   });
 
+  test('a notice marked unread stays unread after a restart', () async {
+    final repository = await buildRepository();
+    final read = (await repository.getNotices()).firstWhere(
+      (notice) => notice.isRead,
+    );
+    await repository.markUnread(read.id);
+
+    final notices = await repository.getNotices();
+    expect(notices.firstWhere((n) => n.id == read.id).isRead, isFalse);
+
+    final restarted = await buildRepository();
+
+    final reloaded = await restarted.getNotices();
+    expect(reloaded.firstWhere((n) => n.id == read.id).isRead, isFalse);
+  });
+
   test('mark all read leaves nothing unread, also after a restart', () async {
     final repository = await buildRepository();
     await repository.getNotices();

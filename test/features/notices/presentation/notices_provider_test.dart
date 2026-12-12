@@ -9,6 +9,7 @@ import 'package:notice_101/features/notices/presentation/providers/expanded_noti
 import 'package:notice_101/features/notices/presentation/providers/filtered_notices_provider.dart';
 import 'package:notice_101/features/notices/presentation/providers/notice_failure_provider.dart';
 import 'package:notice_101/features/notices/presentation/providers/notice_filter_provider.dart';
+import 'package:notice_101/features/notices/presentation/providers/notice_undo_provider.dart';
 import 'package:notice_101/features/notices/presentation/providers/notices_provider.dart';
 import 'package:notice_101/features/notices/presentation/providers/unread_count_provider.dart';
 
@@ -23,6 +24,7 @@ ProviderContainer buildContainer(FakeNoticeRepository repository) {
   container.listen(filteredNoticesProvider, (_, _) {});
   container.listen(unreadCountProvider, (_, _) {});
   container.listen(noticeFailureProvider, (_, _) {});
+  container.listen(noticeUndoProvider, (_, _) {});
 
   return container;
 }
@@ -248,5 +250,155 @@ void main() {
 
     expect(container.read(noticesProvider), isA<AsyncError<List<Notice>>>());
     expect(repository.markReadCount, 0);
+  });
+
+  test('swiping a read notice marks it unread and offers undo', () async {
+    final container = buildContainer(repository);
+    await pumpEventQueue();
+
+    container.read(noticesProvider.notifier).swipe(readNotice);
+
+    expect(isRead(container, readNotice.id), isFalse);
+    await pumpEventQueue();
+    expect(repository.markUnreadCount, 1);
+    expect(
+      container.read(noticeUndoProvider),
+      isA<NoticeReadChange>()
+          .having((change) => change.id, 'id', readNotice.id)
+          .having((change) => change.isRead, 'isRead', isFalse),
+    );
+  });
+
+  test('a failed swipe rolls back and reports it', () async {
+    final container = buildContainer(repository);
+    await pumpEventQueue();
+    repository.shouldFail = true;
+
+    container.read(noticesProvider.notifier).swipe(readNotice);
+    expect(isRead(container, readNotice.id), isFalse);
+    await pumpEventQueue();
+
+    expect(isRead(container, readNotice.id), isTrue);
+    expect(container.read(noticeUndoProvider), isNull);
+    expect(
+      container.read(noticeFailureProvider),
+      isA<SetReadFailure>()
+          .having((failure) => failure.id, 'id', readNotice.id)
+          .having((failure) => failure.isRead, 'isRead', isFalse),
+    );
+  });
+
+  test('undo sends the opposite change and offers nothing more', () async {
+    final container = buildContainer(repository);
+    await pumpEventQueue();
+    final notifier = container.read(noticesProvider.notifier);
+    notifier.swipe(unreadNotice);
+    await pumpEventQueue();
+    container.read(noticeUndoProvider.notifier).clear();
+
+    await notifier.setRead(unreadNotice.id, isRead: false, offersUndo: false);
+
+    expect(isRead(container, unreadNotice.id), isFalse);
+    expect(repository.markReadCount, 1);
+    expect(repository.markUnreadCount, 1);
+    expect(container.read(noticeUndoProvider), isNull);
+  });
+
+  test('swiping an open notice to unread closes it', () async {
+    final container = buildContainer(repository);
+    await pumpEventQueue();
+    final notifier = container.read(noticesProvider.notifier);
+    notifier.toggle(readNotice);
+    expect(container.read(expandedNoticeProvider), readNotice.id);
+
+    notifier.swipe(readNotice);
+
+    expect(container.read(expandedNoticeProvider), isNull);
+  });
+
+  test('a refresh during an unread save keeps the notice unread', () async {
+    final container = buildContainer(repository);
+    await pumpEventQueue();
+    final notifier = container.read(noticesProvider.notifier);
+    final gate = Completer<void>();
+    repository.saveGate = gate;
+
+    notifier.swipe(readNotice);
+    await notifier.refresh();
+    expect(isRead(container, readNotice.id), isFalse);
+
+    gate.complete();
+    await pumpEventQueue();
+    expect(isRead(container, readNotice.id), isFalse);
+  });
+
+  test('mark all read leaves a later swipe to unread alone', () async {
+    final container = buildContainer(repository);
+    await pumpEventQueue();
+    final notifier = container.read(noticesProvider.notifier);
+    final gate = Completer<void>();
+    repository.saveGate = gate;
+
+    unawaited(notifier.markAllRead());
+    notifier.swipe(readNotice);
+    gate.complete();
+    await pumpEventQueue();
+
+    expect(isRead(container, readNotice.id), isFalse);
+    expect(isRead(container, unreadNotice.id), isTrue);
+    expect(container.read(noticesProvider).value, repository.notices);
+  });
+
+  test('a swipe to unread that lands before mark all ends read', () async {
+    final container = buildContainer(repository);
+    await pumpEventQueue();
+    final notifier = container.read(noticesProvider.notifier);
+    final gate = Completer<void>();
+    repository.saveGate = gate;
+
+    notifier.swipe(readNotice);
+    unawaited(notifier.markAllRead());
+    expect(isRead(container, readNotice.id), isFalse);
+    gate.complete();
+    await pumpEventQueue();
+
+    expect(isRead(container, readNotice.id), isTrue);
+    expect(container.read(noticesProvider).value, repository.notices);
+  });
+
+  test('opening a notice during an unread save marks it read after', () async {
+    final container = buildContainer(repository);
+    await pumpEventQueue();
+    final notifier = container.read(noticesProvider.notifier);
+    final gate = Completer<void>();
+    repository.saveGate = gate;
+
+    notifier.swipe(readNotice);
+    notifier.toggle(readNotice.copyWith(isRead: false));
+    expect(repository.markReadCount, 0);
+
+    gate.complete();
+    await pumpEventQueue();
+
+    expect(container.read(expandedNoticeProvider), readNotice.id);
+    expect(isRead(container, readNotice.id), isTrue);
+    expect(repository.markReadCount, 1);
+    expect(container.read(noticeUndoProvider), isNull);
+    expect(container.read(noticesProvider).value, repository.notices);
+  });
+
+  test('a failed swipe to read closes a card opened meanwhile', () async {
+    final container = buildContainer(repository);
+    await pumpEventQueue();
+    final notifier = container.read(noticesProvider.notifier);
+    repository.shouldFail = true;
+
+    notifier.swipe(unreadNotice);
+    notifier.toggle(unreadNotice.copyWith(isRead: true));
+    expect(container.read(expandedNoticeProvider), unreadNotice.id);
+    await pumpEventQueue();
+
+    expect(isRead(container, unreadNotice.id), isFalse);
+    expect(container.read(expandedNoticeProvider), isNull);
   });
 }

@@ -31,7 +31,15 @@ class NoticeRepositoryImpl implements NoticeRepository {
   Future<void> markRead(String id) {
     return _guard(() async {
       await _remote.markRead(id);
-      await _local.markRead([id]);
+      await _local.setRead([id], isRead: true);
+    });
+  }
+
+  @override
+  Future<void> markUnread(String id) {
+    return _guard(() async {
+      await _remote.markUnread(id);
+      await _local.setRead([id], isRead: false);
     });
   }
 
@@ -39,7 +47,7 @@ class NoticeRepositoryImpl implements NoticeRepository {
   Future<void> markAllRead() {
     return _guard(() async {
       await _remote.markAllRead();
-      await _local.markRead(_knownIds);
+      await _local.setRead(_knownIds, isRead: true);
     });
   }
 

@@ -15,8 +15,10 @@ class NoticeLocalSource {
     return (jsonDecode(saved) as Map<String, dynamic>).cast<String, bool>();
   }
 
-  Future<void> markRead(Iterable<String> ids) => _prefs.setString(
-    StorageKeys.readFlags,
-    jsonEncode({...readFlags(), for (final id in ids) id: true}),
-  );
+  Future<void> setRead(Iterable<String> ids, {required bool isRead}) {
+    return _prefs.setString(
+      StorageKeys.readFlags,
+      jsonEncode({...readFlags(), for (final id in ids) id: isRead}),
+    );
+  }
 }

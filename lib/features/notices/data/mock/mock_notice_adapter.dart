@@ -47,12 +47,16 @@ class MockNoticeAdapter implements HttpClientAdapter {
     if (path == ApiEndpoints.notices) return _getNotices(store, options.uri);
     if (path == ApiEndpoints.readAll) return _markAllRead(store);
 
-    final notice = store.values
-        .where((notice) => ApiEndpoints.markRead(notice.id) == path)
-        .firstOrNull;
-    if (notice == null) return _error(HttpStatus.notFound);
+    for (final notice in store.values) {
+      if (path == ApiEndpoints.markRead(notice.id)) {
+        return _setRead(store, notice, isRead: true);
+      }
+      if (path == ApiEndpoints.markUnread(notice.id)) {
+        return _setRead(store, notice, isRead: false);
+      }
+    }
 
-    return _markRead(store, notice);
+    return _error(HttpStatus.notFound);
   }
 
   @override
@@ -91,10 +95,14 @@ class MockNoticeAdapter implements HttpClientAdapter {
     );
   }
 
-  ResponseBody _markRead(Map<String, NoticeDto> store, NoticeDto notice) {
-    store[notice.id] = notice.copyWith(isRead: true);
+  ResponseBody _setRead(
+    Map<String, NoticeDto> store,
+    NoticeDto notice, {
+    required bool isRead,
+  }) {
+    store[notice.id] = notice.copyWith(isRead: isRead);
 
-    return _json(MarkReadResponse(id: notice.id, isRead: true));
+    return _json(MarkReadResponse(id: notice.id, isRead: isRead));
   }
 
   ResponseBody _markAllRead(Map<String, NoticeDto> store) {

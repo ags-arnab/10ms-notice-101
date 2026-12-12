@@ -12,6 +12,13 @@ final class MarkReadFailure extends NoticeSaveFailure {
   final String id;
 }
 
+final class SetReadFailure extends NoticeSaveFailure {
+  const SetReadFailure(this.id, {required this.isRead});
+
+  final String id;
+  final bool isRead;
+}
+
 final class MarkAllReadFailure extends NoticeSaveFailure {
   const MarkAllReadFailure();
 }

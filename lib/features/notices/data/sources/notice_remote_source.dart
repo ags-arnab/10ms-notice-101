@@ -21,5 +21,8 @@ class NoticeRemoteSource {
   Future<void> markRead(String id) =>
       _dio.post<void>(ApiEndpoints.markRead(id));
 
+  Future<void> markUnread(String id) =>
+      _dio.post<void>(ApiEndpoints.markUnread(id));
+
   Future<void> markAllRead() => _dio.post<void>(ApiEndpoints.readAll);
 }

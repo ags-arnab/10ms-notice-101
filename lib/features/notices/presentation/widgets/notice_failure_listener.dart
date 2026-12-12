@@ -22,6 +22,10 @@ class NoticeFailureListener extends ConsumerWidget {
           AppStrings.markReadFailed,
           () => notifier.reopen(id),
         ),
+        SetReadFailure(:final id, :final isRead) => (
+          isRead ? AppStrings.markReadFailed : AppStrings.markUnreadFailed,
+          () => notifier.setRead(id, isRead: isRead),
+        ),
         MarkAllReadFailure() => (
           AppStrings.markAllReadFailed,
           notifier.markAllRead,

@@ -8,6 +8,13 @@
     "new_label": "নতুন",
     "meta": "{} · {}",
     "retry": "আবার চেষ্টা করুন",
+    "undo": "ফিরিয়ে নিন",
+    "swipe": {
+      "mark_read": "পঠিত করুন",
+      "mark_unread": "অপঠিত করুন",
+      "marked_read": "পঠিত হিসেবে চিহ্নিত হয়েছে",
+      "marked_unread": "অপঠিত হিসেবে চিহ্নিত হয়েছে"
+    },
     "attachment": "সংযুক্তি",
     "filters": {
       "all": "সব",
@@ -27,6 +34,7 @@
       "load_failed_title": "নোটিশ লোড করা যায়নি",
       "load_failed_message": "ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।",
       "mark_read_failed": "পঠিত হিসেবে চিহ্নিত করা যায়নি",
+      "mark_unread_failed": "অপঠিত হিসেবে চিহ্নিত করা যায়নি",
       "mark_all_read_failed": "সব পঠিত হিসেবে চিহ্নিত করা যায়নি"
     },
     "time": {
