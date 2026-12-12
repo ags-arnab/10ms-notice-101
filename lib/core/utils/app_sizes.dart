@@ -9,7 +9,10 @@ abstract final class AppSizes {
   static const double countBadge = 20;
   static const double skeletonLine = 12;
   static const double skeletonLineSmall = 10;
+  static const double skeletonShortLine = 0.6;
+  static const int skeletonRows = 5;
   static const double border = 1;
+  static const double borderStrong = 1.5;
   static const double flat = 0;
   static const double stateViewWidth = 280;
 }

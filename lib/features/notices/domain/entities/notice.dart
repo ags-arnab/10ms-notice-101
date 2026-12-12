@@ -1,4 +1,7 @@
+import 'dart:ui';
+
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:notice_101/core/utils/app_locales.dart';
 import 'package:notice_101/features/notices/domain/entities/notice_category.dart';
 
 part 'notice.freezed.dart';
@@ -16,4 +19,12 @@ abstract class Notice with _$Notice {
     required bool isRead,
     String? link,
   }) = _Notice;
+
+  const Notice._();
+
+  String titleFor(Locale locale) =>
+      locale == AppLocales.bangla ? titleBn : titleEn;
+
+  String bodyFor(Locale locale) =>
+      locale == AppLocales.bangla ? bodyBn : bodyEn;
 }

@@ -82,6 +82,8 @@ abstract final class AppTheme {
     return base.copyWith(
       titleLarge: base.titleLarge?.copyWith(fontWeight: AppFontWeights.bold),
       titleMedium: base.titleMedium?.copyWith(fontWeight: AppFontWeights.bold),
+      titleSmall: base.titleSmall?.copyWith(fontWeight: AppFontWeights.bold),
+      labelMedium: base.labelMedium?.copyWith(fontWeight: AppFontWeights.bold),
       labelSmall: base.labelSmall?.copyWith(fontWeight: AppFontWeights.bold),
     );
   }

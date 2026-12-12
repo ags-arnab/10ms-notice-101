@@ -4,6 +4,7 @@ abstract final class AppStrings {
   static const noticesTitle = 'notices.title';
   static const markAllRead = 'notices.mark_all_read';
   static const newLabel = 'notices.new_label';
+  static const noticeMeta = 'notices.meta';
   static const retry = 'notices.retry';
 
   static const filterAll = 'notices.filters.all';
@@ -24,4 +25,6 @@ abstract final class AppStrings {
   static const timeMinutesAgo = 'notices.time.minutes_ago';
   static const timeHoursAgo = 'notices.time.hours_ago';
   static const timeYesterday = 'notices.time.yesterday';
+
+  static const debugFailNextCall = 'debug.fail_next_call';
 }

@@ -88,6 +88,9 @@ class AppSizesTheme extends ThemeExtension<AppSizesTheme> {
     this.countBadge = AppSizes.countBadge,
     this.skeletonLine = AppSizes.skeletonLine,
     this.skeletonLineSmall = AppSizes.skeletonLineSmall,
+    this.skeletonShortLine = AppSizes.skeletonShortLine,
+    this.skeletonRows = AppSizes.skeletonRows,
+    this.borderStrong = AppSizes.borderStrong,
     this.stateViewWidth = AppSizes.stateViewWidth,
   });
 
@@ -99,6 +102,9 @@ class AppSizesTheme extends ThemeExtension<AppSizesTheme> {
   final double countBadge;
   final double skeletonLine;
   final double skeletonLineSmall;
+  final double skeletonShortLine;
+  final int skeletonRows;
+  final double borderStrong;
   final double stateViewWidth;
 
   @override
@@ -111,6 +117,9 @@ class AppSizesTheme extends ThemeExtension<AppSizesTheme> {
     double? countBadge,
     double? skeletonLine,
     double? skeletonLineSmall,
+    double? skeletonShortLine,
+    int? skeletonRows,
+    double? borderStrong,
     double? stateViewWidth,
   }) {
     return AppSizesTheme(
@@ -122,6 +131,9 @@ class AppSizesTheme extends ThemeExtension<AppSizesTheme> {
       countBadge: countBadge ?? this.countBadge,
       skeletonLine: skeletonLine ?? this.skeletonLine,
       skeletonLineSmall: skeletonLineSmall ?? this.skeletonLineSmall,
+      skeletonShortLine: skeletonShortLine ?? this.skeletonShortLine,
+      skeletonRows: skeletonRows ?? this.skeletonRows,
+      borderStrong: borderStrong ?? this.borderStrong,
       stateViewWidth: stateViewWidth ?? this.stateViewWidth,
     );
   }

@@ -1,6 +1,6 @@
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:notice_101/core/theme/app_theme_extensions.dart';
+import 'package:notice_101/core/utils/app_formatters.dart';
 
 class AppCountBadge extends StatelessWidget {
   const AppCountBadge({
@@ -16,7 +16,6 @@ class AppCountBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final size = context.sizes.countBadge;
-    final locale = Localizations.localeOf(context).toLanguageTag();
 
     return DecoratedBox(
       decoration: ShapeDecoration(
@@ -32,7 +31,7 @@ class AppCountBadge extends StatelessWidget {
             mainAxisAlignment: .center,
             children: [
               Text(
-                NumberFormat.decimalPattern(locale).format(count),
+                AppFormatters.number(context, count),
                 style: context.text.labelSmall?.copyWith(
                   color: isInverted ? colors.primary : colors.onPrimary,
                 ),

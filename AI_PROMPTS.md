@@ -47,3 +47,13 @@ Then write repository tests against the mock with zero delay, for the list, the 
 Now the state. Write the providers with riverpod_annotation in presentation/providers, they import only domain and core. A NoticesNotifier that loads all the notices once, with a refresh that keeps the old list on screen and a retry that shows the loading state again after an error. A NoticeFilterNotifier for the selected chip, an ExpandedNoticeNotifier for the id of the one open card, a filteredNotices provider that gives the list for the current filter and an unreadCount provider for the badge. Fetch everything once and filter in the provider so the chips respond at once. Under the unread filter keep the open notice in the list, or it would vanish the moment it is opened. Keep the automatic retry of riverpod off, and check ref.mounted after every await.
 
 For tests write a FakeNoticeRepository by hand with a shouldFail flag and a few sample notices in test/helpers, no mocking package. Test that it loads the list, the unread filter and the count agree, the open notice stays under the unread filter, a failed load gives one error with no second fetch and retry brings the list back, and refresh keeps the list on screen while it reloads.
+
+## 5
+
+Now build the notices screen from the wireframe. A notice card has the category icon tile, the title, one line with the time and the category, and a New label for unread. Unread should not depend on colour alone, so give it the New label, a bold title and a stronger border. Read cards get regular weight and faded text. Show the time as just now, minutes ago, hours ago or yesterday, and format the numbers with intl so Bangla gets Bangla digits.
+
+For loading show a skeleton of the list. For the other states make an empty view, an all caught up view for the unread filter and an error view with a Retry button. No raw error text on screen. Pull to refresh should work on the list and on the empty views.
+
+Add the filter bar with the All and Unread chips and the count on Unread, and a bug icon in the app bar, only in debug mode, that makes the next call fail. The screen itself only composes named widgets.
+
+Run it on the simulator and check the states the way the brief says, the skeleton for the 5 seconds, the empty view, and the error view with Retry. Check Bangla and dark mode too.
