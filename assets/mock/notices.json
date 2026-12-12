@@ -1,0 +1,124 @@
+{
+  "notices": [
+    {
+      "id": "n_001",
+      "category": "classes",
+      "title_en": "Class rescheduled",
+      "title_bn": "ক্লাসের সময় পরিবর্তন",
+      "body_en": "Tomorrow's Math class moves from 4 PM to 5 PM.",
+      "body_bn": "আগামীকালের গণিত ক্লাস বিকাল ৪টার বদলে ৫টায় হবে।",
+      "published_at": "09:45:00",
+      "is_read": false
+    },
+    {
+      "id": "n_002",
+      "category": "general",
+      "title_en": "Holiday notice",
+      "title_bn": "ছুটির বিজ্ঞপ্তি",
+      "body_en": "Classes will be off on Monday for the national holiday.",
+      "body_bn": "জাতীয় ছুটির কারণে সোমবার ক্লাস বন্ধ থাকবে।",
+      "published_at": "11:59:59",
+      "is_read": true
+    },
+    {
+      "id": "n_003",
+      "category": "exams",
+      "title_en": "Exam reminder",
+      "title_bn": "পরীক্ষার অনুস্মারক",
+      "body_en": "Model Test 2 starts tomorrow at 10 AM. Be ready 10 minutes early.",
+      "body_bn": "মডেল টেস্ট ২ আগামীকাল সকাল ১০টায় শুরু হবে। ১০ মিনিট আগে প্রস্তুত থাকুন।",
+      "published_at": "16:00:01",
+      "is_read": false
+    },
+    {
+      "id": "n_004",
+      "category": "general",
+      "title_en": "App update available",
+      "title_bn": "অ্যাপের নতুন সংস্করণ এসেছে",
+      "body_en": "Update the app to get the latest fixes and features.",
+      "body_bn": "সর্বশেষ ফিক্স ও ফিচার পেতে অ্যাপ আপডেট করুন।",
+      "published_at": "17:30:00",
+      "is_read": true
+    },
+    {
+      "id": "n_005",
+      "category": "classes",
+      "title_en": "Live class recording available",
+      "title_bn": "লাইভ ক্লাসের রেকর্ডিং পাওয়া যাচ্ছে",
+      "body_en": "Yesterday's English class recording is now available.",
+      "body_bn": "গতকালের ইংরেজি ক্লাসের রেকর্ডিং এখন পাওয়া যাচ্ছে।",
+      "published_at": "19:00:00",
+      "is_read": true
+    },
+    {
+      "id": "n_006",
+      "category": "exams",
+      "title_en": "Result published",
+      "title_bn": "ফলাফল প্রকাশিত হয়েছে",
+      "body_en": "Model Test 1 results are out. Open the Results section to see your score and the answer sheet.",
+      "body_bn": "মডেল টেস্ট ১-এর ফলাফল প্রকাশিত হয়েছে। আপনার স্কোর ও উত্তরপত্র দেখতে ফলাফল অংশে যান।",
+      "published_at": "08:15:00",
+      "is_read": false
+    },
+    {
+      "id": "n_007",
+      "category": "classes",
+      "title_en": "New chapter unlocked",
+      "title_bn": "নতুন অধ্যায় চালু হয়েছে",
+      "body_en": "Physics Chapter 5 is now open with 6 video lessons and a practice quiz.",
+      "body_bn": "পদার্থবিজ্ঞানের অধ্যায় ৫ এখন চালু হয়েছে, সঙ্গে আছে ৬টি ভিডিও লেসন ও একটি অনুশীলন কুইজ।",
+      "published_at": "07:20:00",
+      "is_read": true
+    },
+    {
+      "id": "n_008",
+      "category": "general",
+      "title_en": "Scholarship application open",
+      "title_bn": "বৃত্তির আবেদন শুরু হয়েছে",
+      "body_en": "Apply for the merit scholarship by Friday. The top 50 students get a full fee waiver.",
+      "body_bn": "শুক্রবারের মধ্যে মেধাবৃত্তির জন্য আবেদন করুন। সেরা ৫০ জন শিক্ষার্থী সম্পূর্ণ ফি মওকুফ পাবেন।",
+      "published_at": "10:30:00",
+      "is_read": false
+    },
+    {
+      "id": "n_009",
+      "category": "exams",
+      "title_en": "Exam routine updated",
+      "title_bn": "পরীক্ষার রুটিন পরিবর্তন হয়েছে",
+      "body_en": "The Chemistry exam moves to Thursday. Download the new routine before you plan your week.",
+      "body_bn": "রসায়ন পরীক্ষা বৃহস্পতিবারে নেওয়া হবে। সপ্তাহের পরিকল্পনা করার আগে নতুন রুটিন ডাউনলোড করুন।",
+      "published_at": "13:10:00",
+      "is_read": false
+    },
+    {
+      "id": "n_010",
+      "category": "classes",
+      "title_en": "Doubt solving session tonight",
+      "title_bn": "আজ রাতে প্রশ্নোত্তর সেশন",
+      "body_en": "Join the live doubt solving session at 9 PM and bring your Math questions.",
+      "body_bn": "আজ রাত ৯টায় লাইভ প্রশ্নোত্তর সেশনে যোগ দিন এবং আপনার গণিতের প্রশ্নগুলো নিয়ে আসুন।",
+      "published_at": "14:45:00",
+      "is_read": true
+    },
+    {
+      "id": "n_011",
+      "category": "general",
+      "title_en": "Payment reminder",
+      "title_bn": "পেমেন্টের অনুস্মারক",
+      "body_en": "Your next installment is due in 3 days. Pay on time to keep your course access.",
+      "body_bn": "আপনার পরবর্তী কিস্তি ৩ দিনের মধ্যে পরিশোধ করতে হবে। কোর্সের অ্যাক্সেস চালু রাখতে সময়মতো পরিশোধ করুন।",
+      "published_at": "20:40:00",
+      "is_read": true
+    },
+    {
+      "id": "n_012",
+      "category": "exams",
+      "title_en": "Mock test registration",
+      "title_bn": "মক টেস্টের নিবন্ধন",
+      "body_en": "Registration for the weekly mock test closes tonight at 11 PM.",
+      "body_bn": "সাপ্তাহিক মক টেস্টের নিবন্ধন আজ রাত ১১টায় বন্ধ হবে।",
+      "published_at": "22:05:00",
+      "is_read": false
+    }
+  ]
+}

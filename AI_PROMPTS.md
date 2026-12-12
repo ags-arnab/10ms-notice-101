@@ -29,3 +29,15 @@ The palette is #0891B2 primary, #E6F6FA for the tinted tiles, #0F2530 for text o
 Set up easy_localization with en.json and bn.json and write every string from the wireframes in both. The app follows the device language and the system light or dark mode.
 
 Add one go_router route. Then build the shared widgets in core/widgets, an icon tile, a state view, a skeleton box that pulses, a filter chip with an optional count, a count badge and a snackbar helper. Put a placeholder notices screen that uses them so I can check the theme and Bangla together.
+
+## 3
+
+Now the data layer. Write the mock data in assets/mock/notices.json, keep the 5 starter notices and add 7 more in the same shape, English and Bangla both, mixed across general, classes and exams, some read and some unread.
+
+Make the Notice entity with freezed, a failure type for network, server and unknown, and an abstract NoticeRepository in domain. The published_at is only a time, so read it as today, and if that time is still ahead of the clock read it as yesterday. Sort newest first.
+
+For the mock API write an adapter for dio that waits 5 seconds and answers the four calls, all notices, only unread, mark one read and mark all read. Keep one line that fills the list, so commenting it out gives the empty state. Add a debug switch that makes the next call fail once, and check connectivity_plus before answering so airplane mode also fails the call.
+
+Save the read flags with shared_preferences only after a save succeeds, so the read state survives a restart.
+
+Then write repository tests against the mock with zero delay, for the list, the unread filter, mark read, the restart, mark all read, the fail switch, no connection and the yesterday rule.
