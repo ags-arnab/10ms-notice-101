@@ -93,6 +93,7 @@ class AppSizesTheme extends ThemeExtension<AppSizesTheme> {
     this.borderStrong = AppSizes.borderStrong,
     this.toolbarMaxTextScale = AppSizes.toolbarMaxTextScale,
     this.maxTextScale = AppSizes.maxTextScale,
+    this.tagIcon = AppSizes.tagIcon,
     this.stateViewWidth = AppSizes.stateViewWidth,
   });
 
@@ -109,6 +110,7 @@ class AppSizesTheme extends ThemeExtension<AppSizesTheme> {
   final double borderStrong;
   final double toolbarMaxTextScale;
   final double maxTextScale;
+  final double tagIcon;
   final double stateViewWidth;
 
   @override
@@ -126,6 +128,7 @@ class AppSizesTheme extends ThemeExtension<AppSizesTheme> {
     double? borderStrong,
     double? toolbarMaxTextScale,
     double? maxTextScale,
+    double? tagIcon,
     double? stateViewWidth,
   }) {
     return AppSizesTheme(
@@ -142,6 +145,7 @@ class AppSizesTheme extends ThemeExtension<AppSizesTheme> {
       borderStrong: borderStrong ?? this.borderStrong,
       toolbarMaxTextScale: toolbarMaxTextScale ?? this.toolbarMaxTextScale,
       maxTextScale: maxTextScale ?? this.maxTextScale,
+      tagIcon: tagIcon ?? this.tagIcon,
       stateViewWidth: stateViewWidth ?? this.stateViewWidth,
     );
   }

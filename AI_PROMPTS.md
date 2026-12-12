@@ -97,3 +97,5 @@ Then walk all six screens in English and Bangla, light and dark, on the simulato
 Now the bonus features, one at a time.
 
 First the category chips, the wireframe already draws them. Add Exams, Classes and General to the same row as All and Unread and let the row wrap. Filter by category in the provider, the API only has the unread filter so leave the repository alone. Add a test for it.
+
+Next the attachment chip. Add a link to two mock notices, and when an open card has a link show a small tag under the body with a paperclip icon from lucide_icons_flutter and the word Attachment. Just show it, nothing opens the link.

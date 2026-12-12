@@ -7,6 +7,7 @@ abstract final class AppSizes {
   static const double toolbarHeight = 56;
   static const double buttonHeight = 36;
   static const double countBadge = 20;
+  static const double tagIcon = 16;
   static const double skeletonLine = 12;
   static const double skeletonLineSmall = 10;
   static const double skeletonShortLine = 0.6;

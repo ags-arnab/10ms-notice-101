@@ -55,6 +55,14 @@ void main() {
     expect(await repository.getNotices(), hasLength(12));
   });
 
+  test('a link in the payload reaches the notice', () async {
+    final repository = await buildRepository();
+
+    final notices = await repository.getNotices();
+
+    expect(notices.where((notice) => notice.link != null), hasLength(2));
+  });
+
   test('the unread filter returns only unread notices', () async {
     final repository = await buildRepository();
 

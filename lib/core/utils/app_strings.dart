@@ -7,6 +7,7 @@ abstract final class AppStrings {
   static const noticeMeta = 'notices.meta';
   static const retry = 'notices.retry';
 
+  static const attachment = 'notices.attachment';
   static const filterAll = 'notices.filters.all';
   static const filterUnread = 'notices.filters.unread';
   static const filterExams = 'notices.filters.exams';

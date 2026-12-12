@@ -48,7 +48,8 @@
       "body_en": "Yesterday's English class recording is now available.",
       "body_bn": "গতকালের ইংরেজি ক্লাসের রেকর্ডিং এখন পাওয়া যাচ্ছে।",
       "published_at": "19:00:00",
-      "is_read": true
+      "is_read": true,
+      "link": "https://example.com/english-class-recording"
     },
     {
       "id": "n_006",
@@ -88,7 +89,8 @@
       "body_en": "The Chemistry exam moves to Thursday. Download the new routine before you plan your week.",
       "body_bn": "রসায়ন পরীক্ষা বৃহস্পতিবারে নেওয়া হবে। সপ্তাহের পরিকল্পনা করার আগে নতুন রুটিন ডাউনলোড করুন।",
       "published_at": "13:10:00",
-      "is_read": false
+      "is_read": false,
+      "link": "https://example.com/exam-routine.pdf"
     },
     {
       "id": "n_010",

@@ -8,6 +8,7 @@
     "new_label": "New",
     "meta": "{} · {}",
     "retry": "Retry",
+    "attachment": "Attachment",
     "filters": {
       "all": "All",
       "unread": "Unread",
