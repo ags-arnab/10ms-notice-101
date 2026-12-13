@@ -101,3 +101,7 @@ First the category chips, the wireframe already draws them. Add Exams, Classes a
 Next the attachment chip. Add a link to two mock notices, and when an open card has a link show a small tag under the body with a paperclip icon from lucide_icons_flutter and the word Attachment. Just show it, nothing opens the link.
 
 Last the swipe to mark read or unread with undo. Swiping a card to the right flips its read state and the card stays in the list. The API has no unread call, so add POST /notices/{id}/unread to the mock and save unread in local storage too. Reuse the same optimistic save and rollback, a failed swipe shows Retry and a saved one shows Undo. A refresh or mark all read in the middle of a save must not undo the swipe, and an open card should never be left unread. Add tests and check on the simulator in both languages.
+
+## 10
+
+First make the loading skeleton mirror the real screen, so nothing moves when the list arrives.

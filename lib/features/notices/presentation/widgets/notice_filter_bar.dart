@@ -4,9 +4,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:notice_101/core/theme/app_theme_extensions.dart';
 import 'package:notice_101/core/utils/app_strings.dart';
 import 'package:notice_101/core/widgets/app_filter_chip.dart';
+import 'package:notice_101/core/widgets/app_filter_chip_skeleton.dart';
 import 'package:notice_101/features/notices/domain/entities/notice_filter.dart';
 import 'package:notice_101/features/notices/presentation/providers/has_notices_provider.dart';
 import 'package:notice_101/features/notices/presentation/providers/notice_filter_provider.dart';
+import 'package:notice_101/features/notices/presentation/providers/notices_provider.dart';
 import 'package:notice_101/features/notices/presentation/providers/unread_count_provider.dart';
 
 class NoticeFilterBar extends ConsumerWidget {
@@ -14,7 +16,12 @@ class NoticeFilterBar extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    if (!ref.watch(hasNoticesProvider)) return const SizedBox.shrink();
+    final isLoading = ref.watch(
+      noticesProvider.select((notices) => notices is AsyncLoading),
+    );
+    if (!isLoading && !ref.watch(hasNoticesProvider)) {
+      return const SizedBox.shrink();
+    }
 
     final selected = ref.watch(noticeFilterProvider);
     final unreadCount = ref.watch(unreadCountProvider);
@@ -29,12 +36,18 @@ class NoticeFilterBar extends ConsumerWidget {
           spacing: spacing.sm,
           children: [
             for (final filter in NoticeFilter.values)
-              AppFilterChip(
-                label: context.tr(_labelKey(filter)),
-                isSelected: filter == selected,
-                count: filter == .unread ? unreadCount : null,
-                onSelected: () => select(filter),
-              ),
+              if (isLoading)
+                AppFilterChipSkeleton(
+                  label: context.tr(_labelKey(filter)),
+                  hasCount: filter == .unread,
+                )
+              else
+                AppFilterChip(
+                  label: context.tr(_labelKey(filter)),
+                  isSelected: filter == selected,
+                  count: filter == .unread ? unreadCount : null,
+                  onSelected: () => select(filter),
+                ),
           ],
         ),
       ),

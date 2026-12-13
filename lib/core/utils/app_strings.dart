@@ -19,6 +19,7 @@ abstract final class AppStrings {
   static const filterClasses = 'notices.filters.classes';
   static const filterGeneral = 'notices.filters.general';
 
+  static const loading = 'notices.loading';
   static const emptyTitle = 'notices.empty.title';
   static const emptyMessage = 'notices.empty.message';
   static const caughtUpTitle = 'notices.caught_up.title';

@@ -10,29 +10,38 @@ class NoticeSkeletonRow extends StatelessWidget {
     final spacing = context.spacing;
     final sizes = context.sizes;
 
-    return Row(
-      spacing: spacing.md,
-      children: [
-        AppSkeletonBox(
-          height: sizes.iconTile,
-          width: sizes.iconTile,
-          radius: context.radius.tile,
-        ),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: .stretch,
-            spacing: spacing.sm,
-            children: [
-              AppSkeletonBox(height: sizes.skeletonLine),
-              FractionallySizedBox(
-                alignment: AlignmentDirectional.centerStart,
-                widthFactor: sizes.skeletonShortLine,
-                child: AppSkeletonBox(height: sizes.skeletonLineSmall),
+    return Card(
+      child: Padding(
+        padding: .all(spacing.md),
+        child: Row(
+          spacing: spacing.md,
+          children: [
+            AppSkeletonBox(
+              height: sizes.iconTile,
+              width: sizes.iconTile,
+              radius: context.radius.tile,
+            ),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: .stretch,
+                spacing: spacing.sm,
+                children: [
+                  FractionallySizedBox(
+                    alignment: AlignmentDirectional.centerStart,
+                    widthFactor: sizes.skeletonTitleLine,
+                    child: AppSkeletonBox(height: sizes.skeletonLine),
+                  ),
+                  FractionallySizedBox(
+                    alignment: AlignmentDirectional.centerStart,
+                    widthFactor: sizes.skeletonShortLine,
+                    child: AppSkeletonBox(height: sizes.skeletonLineSmall),
+                  ),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
-      ],
+      ),
     );
   }
 }

@@ -88,8 +88,10 @@ class AppSizesTheme extends ThemeExtension<AppSizesTheme> {
     this.countBadge = AppSizes.countBadge,
     this.skeletonLine = AppSizes.skeletonLine,
     this.skeletonLineSmall = AppSizes.skeletonLineSmall,
+    this.skeletonTitleLine = AppSizes.skeletonTitleLine,
     this.skeletonShortLine = AppSizes.skeletonShortLine,
     this.skeletonRows = AppSizes.skeletonRows,
+    this.border = AppSizes.border,
     this.borderStrong = AppSizes.borderStrong,
     this.toolbarMaxTextScale = AppSizes.toolbarMaxTextScale,
     this.maxTextScale = AppSizes.maxTextScale,
@@ -105,8 +107,10 @@ class AppSizesTheme extends ThemeExtension<AppSizesTheme> {
   final double countBadge;
   final double skeletonLine;
   final double skeletonLineSmall;
+  final double skeletonTitleLine;
   final double skeletonShortLine;
   final int skeletonRows;
+  final double border;
   final double borderStrong;
   final double toolbarMaxTextScale;
   final double maxTextScale;
@@ -123,8 +127,10 @@ class AppSizesTheme extends ThemeExtension<AppSizesTheme> {
     double? countBadge,
     double? skeletonLine,
     double? skeletonLineSmall,
+    double? skeletonTitleLine,
     double? skeletonShortLine,
     int? skeletonRows,
+    double? border,
     double? borderStrong,
     double? toolbarMaxTextScale,
     double? maxTextScale,
@@ -140,8 +146,10 @@ class AppSizesTheme extends ThemeExtension<AppSizesTheme> {
       countBadge: countBadge ?? this.countBadge,
       skeletonLine: skeletonLine ?? this.skeletonLine,
       skeletonLineSmall: skeletonLineSmall ?? this.skeletonLineSmall,
+      skeletonTitleLine: skeletonTitleLine ?? this.skeletonTitleLine,
       skeletonShortLine: skeletonShortLine ?? this.skeletonShortLine,
       skeletonRows: skeletonRows ?? this.skeletonRows,
+      border: border ?? this.border,
       borderStrong: borderStrong ?? this.borderStrong,
       toolbarMaxTextScale: toolbarMaxTextScale ?? this.toolbarMaxTextScale,
       maxTextScale: maxTextScale ?? this.maxTextScale,

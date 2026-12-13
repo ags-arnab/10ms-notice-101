@@ -24,7 +24,7 @@ abstract final class AppColors {
   static const Color darkOutline = Color(0xFF6A808A);
   static const Color darkOutlineVariant = Color(0xFF25404C);
   static const Color darkCard = Color(0xFF163340);
-  static const Color darkSkeleton = Color(0xFF1E3D4A);
+  static const Color darkSkeleton = Color(0xFF2A4C5B);
   static const Color darkError = Color(0xFFFF7B80);
   static const Color darkErrorContainer = Color(0xFF4A1F22);
   static const Color darkOnErrorContainer = Color(0xFFFFB3B5);

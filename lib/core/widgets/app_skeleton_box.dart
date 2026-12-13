@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:notice_101/core/theme/app_theme_extensions.dart';
 import 'package:notice_101/core/utils/app_durations.dart';
@@ -26,7 +28,17 @@ class _AppSkeletonBoxState extends State<AppSkeletonBox>
     duration: AppDurations.skeletonPulse,
     lowerBound: AppOpacity.skeletonMin,
     upperBound: AppOpacity.full,
-  )..repeat(reverse: true);
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _controller.value = AppOpacity.full;
+    } else if (!_controller.isAnimating) {
+      unawaited(_controller.repeat(reverse: true));
+    }
+  }
 
   @override
   void dispose() {

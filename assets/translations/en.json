@@ -9,6 +9,7 @@
     "meta": "{} · {}",
     "retry": "Retry",
     "undo": "Undo",
+    "loading": "Loading notices",
     "swipe": {
       "mark_read": "Mark as read",
       "mark_unread": "Mark as unread",
