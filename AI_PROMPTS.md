@@ -107,3 +107,7 @@ Last the swipe to mark read or unread with undo. Swiping a card to the right fli
 First make the loading skeleton mirror the real screen, so nothing moves when the list arrives.
 
 Now the deliverables. Write the README with how to run it, how to see each state, the key decisions, what I cut and what I would do with more time, and link this log from it. Keep it short and honest, name what was not checked. Take screenshots of every screen on the simulator into docs/screenshots, and make a 30 second screen recording that starts from a cold launch. Run it on the Android emulator too, with airplane mode for the error state. Then run format, analyze and the tests one more time, and check that a fresh copy runs by following the README.
+
+## 11
+
+Now add GitHub Actions. One workflow runs the format check, analyze and the tests on main and on pull requests, with the same Flutter version as the README. A second one builds a release APK and a debug APK for each version tag and publishes both as a GitHub release, with short notes that say the debug one has the bug icon. Set the app version to 1.0.0 and stop the release if the tag does not match it. Add a tests badge and a link to the latest release in the README. Check the gitignore so nothing extra goes into the repo, then build the release APK from a clean copy and run it on the emulator first.

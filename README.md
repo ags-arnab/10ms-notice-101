@@ -1,8 +1,12 @@
 # Notice 101
 
+[![Tests](https://github.com/ags-arnab/10ms-notice-101/actions/workflows/test.yml/badge.svg)](https://github.com/ags-arnab/10ms-notice-101/actions/workflows/test.yml)
+
 A notice board on a single screen. Unread notices stand out, tapping a notice opens it in place and marks it read at once, and a failed save rolls back with a Retry.
 
 Screen recording, 30 seconds: [docs/notice_101.mp4](docs/notice_101.mp4)
+
+Android APKs are on the [latest release](https://github.com/ags-arnab/10ms-notice-101/releases/latest). The debug APK has the bug icon for the error state and the failed save, the release APK does not.
 
 | Notices | Notice opened | Save failed |
 | --- | --- | --- |
@@ -38,6 +42,8 @@ The generated files (`*.g.dart`, `*.freezed.dart`) are not in the repo, so the `
 flutter analyze
 flutter test
 ```
+
+Every push to `main` runs the same checks on GitHub Actions, with a format check first. A version tag builds both APKs and attaches them to a release.
 
 ## How to see each state
 
