@@ -105,3 +105,5 @@ Last the swipe to mark read or unread with undo. Swiping a card to the right fli
 ## 10
 
 First make the loading skeleton mirror the real screen, so nothing moves when the list arrives.
+
+Now the deliverables. Write the README with how to run it, how to see each state, the key decisions, what I cut and what I would do with more time, and link this log from it. Keep it short and honest, name what was not checked. Take screenshots of every screen on the simulator into docs/screenshots, and make a 30 second screen recording that starts from a cold launch. Run it on the Android emulator too, with airplane mode for the error state. Then run format, analyze and the tests one more time, and check that a fresh copy runs by following the README.
